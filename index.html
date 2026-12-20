@@ -19,14 +19,14 @@
   --panel: #121212;
   --surface: #181818;
   --surface-h: #252525;
-  --surface-a: #2c2c2c;
   --border: #262626;
   --txt: #ffffff;
-  --sub: #a7a7a7;
-  --dim: #727272;
+  --sub: #b3b3b3;
+  --dim: #8a8a8a;
   --green: #1ed760;
   --green-h: #3be477;
   --danger: #f15e6c;
+  --warn: #fbbf24;
 }
 
 html, body
@@ -44,14 +44,13 @@ html, body
 {
   display: grid;
   grid-template-columns: 268px 1fr;
-  grid-template-rows: 1fr 84px;
+  grid-template-rows: 1fr 86px;
   gap: 8px;
   padding: 8px;
   width: 100%;
   height: 100%;
 }
 
-/* Custom subtle scrollbars */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.14); border-radius: 99px; }
@@ -67,7 +66,7 @@ html, body
   padding: 16px 10px 12px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
   overflow: hidden;
 }
 
@@ -111,13 +110,6 @@ html, body
   padding: 5px 10px;
   border-radius: 999px;
   cursor: pointer;
-  transition: all 0.14s ease;
-}
-
-.hostPill:hover
-{
-  color: var(--txt);
-  background: var(--surface-h);
 }
 
 .hostPill.on
@@ -139,8 +131,8 @@ html, body
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 13px;
-  padding: 10px 10px;
+  gap: 12px;
+  padding: 9px 10px;
   border-radius: 8px;
   border: none;
   background: transparent;
@@ -149,20 +141,10 @@ html, body
   font-weight: 600;
   cursor: pointer;
   text-align: left;
-  transition: color 0.12s ease, background 0.12s ease;
 }
 
-.navBtn:hover
-{
-  color: var(--txt);
-  background: rgba(255,255,255,0.05);
-}
-
-.navBtn.active
-{
-  color: var(--txt);
-  background: var(--surface-h);
-}
+.navBtn:hover { color: var(--txt); background: rgba(255,255,255,0.05); }
+.navBtn.active { color: var(--txt); background: var(--surface-h); }
 
 .libHeader
 {
@@ -171,7 +153,7 @@ html, body
   justify-content: space-between;
   padding: 6px 10px 2px;
   color: var(--sub);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
 }
@@ -188,14 +170,8 @@ html, body
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.12s ease, color 0.12s ease;
 }
-
-.iconRound:hover
-{
-  background: var(--surface-h);
-  color: var(--txt);
-}
+.iconRound:hover { background: var(--surface-h); color: var(--txt); }
 
 #plSideList
 {
@@ -214,23 +190,14 @@ html, body
   padding: 7px 8px;
   border-radius: 8px;
   cursor: pointer;
-  transition: background 0.12s ease;
 }
-
-.plSideItem:hover
-{
-  background: rgba(255,255,255,0.06);
-}
-
-.plSideItem.active
-{
-  background: var(--surface-h);
-}
+.plSideItem:hover { background: rgba(255,255,255,0.06); }
+.plSideItem.active { background: var(--surface-h); }
 
 .plThumbSm
 {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border-radius: 6px;
   background: #232323;
   flex-shrink: 0;
@@ -240,34 +207,18 @@ html, body
   color: var(--dim);
   overflow: hidden;
 }
+.plThumbSm img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-.plThumbSm img
-{
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
+.plSideMeta { min-width: 0; }
+.plSideName { font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.plSideSub { font-size: 11.5px; color: var(--sub); margin-top: 2px; }
 
-.plSideMeta
+.libStats
 {
-  min-width: 0;
-}
-
-.plSideName
-{
-  font-size: 13.5px;
-  font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.plSideSub
-{
-  font-size: 11.5px;
-  color: var(--sub);
-  margin-top: 2px;
+  font-size: 11px;
+  color: var(--dim);
+  padding: 6px 8px;
+  border-top: 1px solid #202020;
 }
 
 .hostBox
@@ -275,7 +226,7 @@ html, body
   display: flex;
   flex-direction: column;
   gap: 7px;
-  padding-top: 10px;
+  padding-top: 8px;
   border-top: 1px solid var(--border);
 }
 
@@ -294,39 +245,24 @@ html, body
   align-items: center;
   justify-content: center;
   gap: 6px;
-  transition: transform 0.08s ease, background 0.12s ease;
 }
-
-.btnGreen:hover
-{
-  background: var(--green-h);
-}
-
-.btnGreen:active
-{
-  transform: scale(0.98);
-}
+.btnGreen:hover { background: var(--green-h); }
 
 .btnGhost
 {
   width: 100%;
   padding: 8px 14px;
   border-radius: 999px;
-  border: 1px solid #383838;
+  border: 1px solid #3a3a3a;
   background: transparent;
   color: var(--txt);
   font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
-  transition: background 0.12s ease;
 }
+.btnGhost:hover { background: var(--surface-h); }
 
-.btnGhost:hover
-{
-  background: var(--surface-h);
-}
-
-/* Main View */
+/* Main */
 #main
 {
   grid-row: 1;
@@ -336,6 +272,26 @@ html, body
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  position: relative;
+}
+
+#dragOverlay
+{
+  position: absolute;
+  inset: 10px;
+  border-radius: 12px;
+  border: 2px dashed var(--green);
+  background: rgba(18, 18, 18, 0.92);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  z-index: 30;
+  pointer-events: none;
+  color: var(--green);
+  font-size: 16px;
+  font-weight: 800;
 }
 
 #topBar
@@ -343,8 +299,8 @@ html, body
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 14px 22px;
+  gap: 10px;
+  padding: 12px 20px;
   background: #141414;
   border-bottom: 1px solid #1e1e1e;
   flex-shrink: 0;
@@ -353,14 +309,14 @@ html, body
 .searchWrap
 {
   position: relative;
-  width: 280px;
-  max-width: 100%;
+  flex: 1;
+  max-width: 300px;
 }
 
 .searchWrap svg
 {
   position: absolute;
-  left: 13px;
+  left: 12px;
   top: 50%;
   transform: translateY(-50%);
   color: var(--sub);
@@ -370,32 +326,29 @@ html, body
 #searchInput
 {
   width: 100%;
-  padding: 9px 14px 9px 38px;
+  padding: 9px 14px 9px 36px;
   border-radius: 999px;
   border: 1px solid transparent;
   background: #242424;
   color: var(--txt);
   font-size: 13px;
   outline: none;
-  transition: border-color 0.14s ease, background 0.14s ease;
 }
+#searchInput:focus { border-color: #555; background: #2b2b2b; }
 
-#searchInput::placeholder
-{
-  color: var(--dim);
-}
+#topRight { display: flex; align-items: center; gap: 8px; }
 
-#searchInput:focus
+.selSort
 {
-  border-color: #4f4f4f;
-  background: #2b2b2b;
-}
-
-#topRight
-{
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #222;
+  color: var(--txt);
+  font-size: 12px;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
 }
 
 .topBtn
@@ -403,37 +356,21 @@ html, body
   padding: 8px 14px;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: #222222;
+  background: #222;
   color: var(--txt);
   font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
-  transition: background 0.12s ease;
 }
-
-.topBtn:hover
-{
-  background: #2e2e2e;
-}
-
-.topBtn.primary
-{
-  background: var(--green);
-  color: #000;
-  border-color: transparent;
-}
-
-.topBtn.primary:hover
-{
-  background: var(--green-h);
-}
+.topBtn:hover { background: #2e2e2e; }
+.topBtn.primary { background: var(--green); color: #000; border-color: transparent; }
 
 #scrollArea
 {
   flex: 1;
   overflow-y: auto;
-  padding: 22px 24px 32px;
+  padding: 20px 22px 28px;
 }
 
 .secHead
@@ -442,40 +379,31 @@ html, body
   align-items: center;
   justify-content: space-between;
   margin-bottom: 14px;
+  gap: 10px;
 }
 
-.secTitle
-{
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -0.45px;
-}
+.secTitle { font-size: 21px; font-weight: 800; letter-spacing: -0.4px; }
 
-/* Playlist Card Grid */
 .cardGrid
 {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
-  gap: 18px;
-  margin-bottom: 30px;
+  grid-template-columns: repeat(auto-fill, minmax(172px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
 }
 
 .pCard
 {
   background: var(--surface);
   border-radius: 10px;
-  padding: 14px;
+  padding: 13px;
   cursor: pointer;
-  transition: background 0.16s ease, transform 0.16s ease;
+  transition: background 0.14s ease;
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 10px;
 }
-
-.pCard:hover
-{
-  background: var(--surface-h);
-}
+.pCard:hover { background: var(--surface-h); }
 
 .pCoverWrap
 {
@@ -489,24 +417,16 @@ html, body
   align-items: center;
   justify-content: center;
   color: var(--dim);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.35);
 }
-
-.pCoverWrap img
-{
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
+.pCoverWrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 .playFab
 {
   position: absolute;
   right: 9px;
   bottom: 9px;
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: none;
   background: var(--green);
@@ -517,57 +437,39 @@ html, body
   cursor: pointer;
   box-shadow: 0 8px 18px rgba(0,0,0,0.55);
   opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.18s ease, transform 0.18s ease, background 0.12s ease;
+  transform: translateY(6px);
+  transition: opacity 0.16s ease, transform 0.16s ease;
 }
 
-.pCard:hover .playFab
+@media (hover: hover)
 {
-  opacity: 1;
-  transform: translateY(0);
+  .pCard:hover .playFab { opacity: 1; transform: translateY(0); }
 }
-
-.playFab:hover
+@media (hover: none)
 {
-  background: var(--green-h);
-  transform: scale(1.06);
+  .pCard .playFab { opacity: 1; transform: none; width: 38px; height: 38px; }
 }
 
-.pCardTitle
-{
-  font-size: 14.5px;
-  font-weight: 700;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
+.pCardTitle { font-size: 14.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pCardSub { font-size: 12px; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-.pCardSub
-{
-  font-size: 12px;
-  color: var(--sub);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* Playlist Detail Header */
+/* Playlist Detail */
 .detailHero
 {
   display: flex;
   align-items: flex-end;
-  gap: 22px;
-  padding-bottom: 20px;
+  gap: 20px;
+  padding-bottom: 18px;
   border-bottom: 1px solid var(--border);
-  margin-bottom: 16px;
+  margin-bottom: 14px;
   flex-wrap: wrap;
 }
 
 .detailCover
 {
   position: relative;
-  width: 168px;
-  height: 168px;
+  width: 162px;
+  height: 162px;
   border-radius: 8px;
   overflow: hidden;
   background: #232323;
@@ -576,16 +478,9 @@ html, body
   align-items: center;
   justify-content: center;
   color: var(--dim);
-  box-shadow: 0 14px 32px rgba(0,0,0,0.55);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.55);
 }
-
-.detailCover img
-{
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
+.detailCover img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 .coverEditOverlay
 {
@@ -593,68 +488,28 @@ html, body
   inset: 0;
   background: rgba(0,0,0,0.65);
   color: #fff;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
   align-items: center;
   justify-content: center;
   opacity: 0;
-  transition: opacity 0.14s ease;
   cursor: pointer;
 }
+.detailCover.hostEditable:hover .coverEditOverlay { opacity: 1; }
 
-.detailCover.hostEditable:hover .coverEditOverlay
-{
-  opacity: 1;
-}
+.detailMeta { display: flex; flex-direction: column; gap: 7px; min-width: 180px; flex: 1; }
+.detailKind { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--sub); }
+.detailTitle { font-size: clamp(24px, 4vw, 42px); font-weight: 900; letter-spacing: -0.7px; line-height: 1.06; }
+.detailSub { font-size: 13px; color: var(--sub); }
 
-.detailMeta
-{
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 180px;
-  flex: 1;
-}
-
-.detailKind
-{
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--sub);
-}
-
-.detailTitle
-{
-  font-size: clamp(26px, 4.2vw, 44px);
-  font-weight: 900;
-  letter-spacing: -0.8px;
-  line-height: 1.05;
-}
-
-.detailSub
-{
-  font-size: 13px;
-  color: var(--sub);
-}
-
-.detailBar
-{
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
-  flex-wrap: wrap;
-}
-
+.detailBar { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
 .bigPlayBtn
 {
-  width: 52px;
-  height: 52px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
   border: none;
   background: var(--green);
@@ -663,13 +518,6 @@ html, body
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: transform 0.1s ease, background 0.12s ease;
-}
-
-.bigPlayBtn:hover
-{
-  background: var(--green-h);
-  transform: scale(1.05);
 }
 
 /* Empty State */
@@ -679,40 +527,22 @@ html, body
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  padding: 52px 20px;
+  gap: 11px;
+  padding: 46px 18px;
   text-align: center;
   border-radius: 12px;
   background: var(--surface);
   border: 1px dashed #2e2e2e;
 }
+.emptyTitle { font-size: 15.5px; font-weight: 700; }
+.emptySub { font-size: 13px; color: var(--sub); max-width: 340px; line-height: 1.45; }
 
-.emptyBox svg
-{
-  color: var(--dim);
-}
-
-.emptyTitle
-{
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--txt);
-}
-
-.emptySub
-{
-  font-size: 13px;
-  color: var(--sub);
-  max-width: 340px;
-  line-height: 1.45;
-}
-
-/* Track List */
+/* Tracks */
 .trHead
 {
   display: grid;
-  grid-template-columns: 36px 1fr 128px 64px;
-  padding: 0 12px 8px;
+  grid-template-columns: 34px 1fr 124px 56px;
+  padding: 0 10px 8px;
   font-size: 11px;
   font-weight: 700;
   color: var(--dim);
@@ -725,69 +555,26 @@ html, body
 .trRow
 {
   display: grid;
-  grid-template-columns: 36px 1fr 128px 64px;
+  grid-template-columns: 34px 1fr 124px 56px;
   align-items: center;
-  padding: 8px 12px;
+  padding: 8px 10px;
   border-radius: 7px;
   cursor: pointer;
-  transition: background 0.1s ease;
 }
+.trRow:hover { background: rgba(255,255,255,0.08); }
+.trRow.active { background: rgba(255,255,255,0.1); }
 
-.trRow:hover
-{
-  background: rgba(255,255,255,0.08);
-}
+.trNumCol { display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--sub); font-variant-numeric: tabular-nums; }
+.trRow .rowPlayIcon { display: none; color: var(--txt); }
+.trRow:hover .rowIdxTxt { display: none; }
+.trRow:hover .rowPlayIcon { display: flex; }
+.trRow.active .rowIdxTxt { color: var(--green); font-weight: 700; }
 
-.trRow.active
-{
-  background: rgba(255,255,255,0.1);
-}
-
-.trNumCol
-{
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  color: var(--sub);
-  font-variant-numeric: tabular-nums;
-}
-
-.trRow .rowPlayIcon
-{
-  display: none;
-  color: var(--txt);
-}
-
-.trRow:hover .rowIdxTxt
-{
-  display: none;
-}
-
-.trRow:hover .rowPlayIcon
-{
-  display: flex;
-}
-
-.trRow.active .rowIdxTxt
-{
-  color: var(--green);
-  font-weight: 700;
-}
-
-.trInfo
-{
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-  padding-right: 10px;
-}
-
+.trInfo { display: flex; align-items: center; gap: 11px; min-width: 0; padding-right: 8px; }
 .trThumb
 {
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   border-radius: 5px;
   background: #262626;
   flex-shrink: 0;
@@ -797,51 +584,17 @@ html, body
   justify-content: center;
   color: var(--dim);
 }
+.trThumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-.trThumb img
-{
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
+.trTitle { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.trRow.active .trTitle { color: var(--green); }
+.trSub { font-size: 12px; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
 
-.trTitle
-{
-  font-size: 14px;
-  font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.trRow.active .trTitle
-{
-  color: var(--green);
-}
-
-.trSub
-{
-  font-size: 12px;
-  color: var(--sub);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  margin-top: 1px;
-}
-
-.trActions
-{
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 2px;
-}
-
+.trActions { display: flex; align-items: center; justify-content: flex-end; gap: 2px; }
 .trBtn
 {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   border: none;
   background: transparent;
@@ -851,25 +604,9 @@ html, body
   align-items: center;
   justify-content: center;
 }
-
-.trBtn:hover
-{
-  background: rgba(255,255,255,0.12);
-  color: var(--txt);
-}
-
-.trBtn.liked
-{
-  color: var(--green);
-}
-
-.trDur
-{
-  font-size: 12.5px;
-  color: var(--sub);
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
+.trBtn:hover { background: rgba(255,255,255,0.12); color: var(--txt); }
+.trBtn.liked { color: var(--green); }
+.trDur { font-size: 12px; color: var(--sub); text-align: right; font-variant-numeric: tabular-nums; }
 
 /* Player Bar */
 #playerBar
@@ -881,17 +618,16 @@ html, body
   display: grid;
   grid-template-columns: 1fr 1.6fr 1fr;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
+  position: relative;
 }
 
-.pbLeft
+#mobSeekWrap
 {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
+  display: none;
 }
 
+.pbLeft { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .pbCover
 {
   width: 52px;
@@ -906,56 +642,17 @@ html, body
   color: var(--dim);
   cursor: pointer;
 }
+.pbCover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pbMeta { min-width: 0; }
+#pbTitle { font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#pbArtist { font-size: 11.5px; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
 
-.pbCover img
-{
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.pbMeta
-{
-  min-width: 0;
-}
-
-#pbTitle
-{
-  font-size: 13.5px;
-  font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-#pbArtist
-{
-  font-size: 11.5px;
-  color: var(--sub);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  margin-top: 2px;
-}
-
-.pbMid
-{
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-
-.pbCtrls
-{
-  display: flex;
-  align-items: center;
-  gap: 18px;
-}
+.pbMid { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.pbCtrls { display: flex; align-items: center; gap: 16px; }
 
 .pBtn
 {
+  position: relative;
   background: transparent;
   border: none;
   color: var(--sub);
@@ -963,19 +660,31 @@ html, body
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 4px;
-  transition: color 0.12s ease;
+  padding: 5px;
 }
+.pBtn:hover, .pBtn.active { color: var(--green); }
 
-.pBtn:hover, .pBtn.active
+#repBadge
 {
-  color: var(--green);
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 9px;
+  font-weight: 900;
+  background: var(--green);
+  color: #000;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 #btnPlay
 {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   border: none;
   background: var(--txt);
@@ -984,33 +693,11 @@ html, body
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: transform 0.08s ease;
 }
 
-#btnPlay:hover
-{
-  transform: scale(1.06);
-}
+.seekRow { width: 100%; max-width: 540px; display: flex; align-items: center; gap: 8px; }
+.tTime { font-size: 11px; color: var(--sub); font-variant-numeric: tabular-nums; min-width: 34px; text-align: center; }
 
-.seekRow
-{
-  width: 100%;
-  max-width: 540px;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-
-.tTime
-{
-  font-size: 11px;
-  color: var(--sub);
-  font-variant-numeric: tabular-nums;
-  min-width: 34px;
-  text-align: center;
-}
-
-/* Crisp Spotify range bar with dynamic filled green track */
 input[type="range"].slim
 {
   -webkit-appearance: none;
@@ -1021,7 +708,6 @@ input[type="range"].slim
   outline: none;
   cursor: pointer;
 }
-
 input[type="range"].slim::-webkit-slider-thumb
 {
   -webkit-appearance: none;
@@ -1029,30 +715,15 @@ input[type="range"].slim::-webkit-slider-thumb
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #ffffff;
+  background: #fff;
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.5);
 }
 
-#seekBar
-{
-  flex: 1;
-}
+#seekBar { flex: 1; }
+.pbRight { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+#volBar { width: 88px; }
 
-.pbRight
-{
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 10px;
-}
-
-#volBar
-{
-  width: 92px;
-}
-
-/* Floating MP4 Video Preview */
+/* Safe iOS-compatible video hiding (never display:none!) */
 #mp4PreviewWrap
 {
   position: fixed;
@@ -1067,23 +738,19 @@ input[type="range"].slim::-webkit-slider-thumb
   box-shadow: 0 14px 36px rgba(0,0,0,0.78);
 }
 
-#mp4PreviewWrap video
+#mp4PreviewWrap.vidHidden
 {
-  width: 100%;
-  display: block;
-  background: #000;
-  max-height: 152px;
+  opacity: 0;
+  pointer-events: none;
+  width: 1px;
+  height: 1px;
+  left: -9999px;
+  right: auto;
+  bottom: -9999px;
 }
 
-.vidBar
-{
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 5px 10px;
-  font-size: 11px;
-  color: var(--sub);
-}
+#mp4PreviewWrap video { width: 100%; display: block; background: #000; max-height: 152px; }
+.vidBar { display: flex; align-items: center; justify-content: space-between; padding: 5px 10px; font-size: 11px; color: var(--sub); }
 
 /* Modals */
 .modalBg
@@ -1101,73 +768,28 @@ input[type="range"].slim::-webkit-slider-thumb
 .modalCard
 {
   width: 100%;
-  max-width: 430px;
+  max-width: 440px;
   background: #1c1c1c;
   border: 1px solid #303030;
   border-radius: 14px;
-  padding: 22px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 13px;
   max-height: 86vh;
   overflow-y: auto;
 }
+.modalCard h3 { font-size: 17px; font-weight: 800; }
+.modalCard p { font-size: 12.5px; color: var(--sub); line-height: 1.5; }
+.fieldLbl { font-size: 11.5px; color: var(--sub); font-weight: 700; margin-bottom: 4px; display: block; }
+.inputBox { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #3a3a3a; background: #111; color: #fff; font-size: 13.5px; outline: none; }
+.inputBox:focus { border-color: var(--green); }
+.modalRow { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
 
-.modalCard h3
-{
-  font-size: 18px;
-  font-weight: 800;
-}
+.sheetList { display: flex; flex-direction: column; gap: 7px; }
 
-.modalCard p
-{
-  font-size: 13px;
-  color: var(--sub);
-  line-height: 1.5;
-}
-
-.fieldLbl
-{
-  font-size: 11.5px;
-  color: var(--sub);
-  font-weight: 700;
-  margin-bottom: 5px;
-  display: block;
-}
-
-.inputBox
-{
-  width: 100%;
-  padding: 10px 12px;
-  border-radius: 8px;
-  border: 1px solid #3a3a3a;
-  background: #111;
-  color: #fff;
-  font-size: 13.5px;
-  outline: none;
-}
-
-.inputBox:focus
-{
-  border-color: var(--green);
-}
-
-.modalRow
-{
-  display: flex;
-  gap: 8px;
-  justify-content: flex-end;
-}
-
-.hidden
-{
-  display: none !important;
-}
-
-#mobileNav
-{
-  display: none;
-}
+.hidden { display: none !important; }
+#mobileNav { display: none; }
 
 #toast
 {
@@ -1186,85 +808,33 @@ input[type="range"].slim::-webkit-slider-thumb
   opacity: 0;
   transition: opacity 0.18s ease;
   box-shadow: 0 8px 24px rgba(0,0,0,0.65);
+  max-width: 90vw;
+  text-align: center;
 }
+#toast.show { opacity: 1; }
 
-#toast.show
-{
-  opacity: 1;
-}
-
-/* Mobile Responsive */
+/* Mobile */
 @media (max-width: 768px)
 {
   #app
   {
     grid-template-columns: 1fr;
-    grid-template-rows: 1fr 68px 56px;
+    grid-template-rows: 1fr 70px calc(56px + env(safe-area-inset-bottom));
     gap: 0;
     padding: 0;
   }
-  #sidebar
-  {
-    display: none;
-  }
-  #main
-  {
-    grid-row: 1;
-    border-radius: 0;
-  }
-  #topBar
-  {
-    padding: 10px 14px;
-  }
-  .searchWrap
-  {
-    flex: 1;
-    width: auto;
-  }
-  #scrollArea
-  {
-    padding: 14px 14px 24px;
-  }
-  .cardGrid
-  {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-  }
-  .pCard
-  {
-    padding: 10px;
-  }
-  .pCard .playFab
-  {
-    opacity: 1;
-    transform: none;
-    width: 38px;
-    height: 38px;
-  }
-  .detailHero
-  {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
-  .detailCover
-  {
-    width: 126px;
-    height: 126px;
-  }
-  .trHead
-  {
-    display: none;
-  }
-  .trRow
-  {
-    grid-template-columns: 26px 1fr 44px;
-    padding: 8px 4px;
-  }
-  .trActions
-  {
-    display: none;
-  }
+  #sidebar { display: none; }
+  #main { grid-row: 1; border-radius: 0; }
+  #topBar { padding: 10px 12px; }
+  .searchWrap { max-width: none; }
+  .selSort { display: none; }
+  #scrollArea { padding: 14px 12px 24px; }
+  .cardGrid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .detailHero { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .detailCover { width: 124px; height: 124px; }
+  .trHead { display: none; }
+  .trRow { grid-template-columns: 26px 1fr 36px 42px; padding: 8px 4px; }
+  .deskOnly { display: none !important; }
   #playerBar
   {
     grid-row: 2;
@@ -1273,15 +843,24 @@ input[type="range"].slim::-webkit-slider-thumb
     border-top: 1px solid #222;
     background: #181818;
   }
-  .pbMid
+  #mobSeekWrap
   {
-    flex-direction: row;
-    gap: 6px;
+    display: block;
+    position: absolute;
+    top: -1px;
+    left: 0;
+    right: 0;
+    height: 10px;
+    cursor: pointer;
   }
-  .seekRow, .pbRight, #btnShuffle, #btnRepeat
+  #mobSeekFill
   {
-    display: none;
+    height: 3px;
+    width: 0%;
+    background: var(--green);
   }
+  .pbMid { flex-direction: row; gap: 4px; }
+  .seekRow, .pbRight, #btnShuffle, #btnRepeat { display: none; }
   #mobileNav
   {
     grid-row: 3;
@@ -1289,6 +868,7 @@ input[type="range"].slim::-webkit-slider-thumb
     grid-template-columns: repeat(4, 1fr);
     background: #0a0a0a;
     border-top: 1px solid #1e1e1e;
+    padding-bottom: env(safe-area-inset-bottom);
   }
   .mNavBtn
   {
@@ -1304,16 +884,8 @@ input[type="range"].slim::-webkit-slider-thumb
     gap: 3px;
     cursor: pointer;
   }
-  .mNavBtn.active
-  {
-    color: var(--txt);
-  }
-  #mp4PreviewWrap
-  {
-    right: 10px;
-    bottom: 136px;
-    width: 170px;
-  }
+  .mNavBtn.active { color: var(--txt); }
+  #mp4PreviewWrap { right: 10px; bottom: calc(138px + env(safe-area-inset-bottom)); width: 170px; }
 }
 </style>
 </head>
@@ -1354,34 +926,40 @@ input[type="range"].slim::-webkit-slider-thumb
     </div>
 
     <div id="plSideList"></div>
+    <div id="libStats" class="libStats">0 bài · 0:00</div>
 
     <div id="hostSidebarTools" class="hostBox hidden">
-      <button id="btnUploadMany" class="btnGreen">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 16V4M7 9L12 4L17 9M4 20H20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Tải nhiều bài (MP4/MP3)
-      </button>
+      <button id="btnUploadMany" class="btnGreen">+ Tải nhiều bài (MP4/MP3)</button>
       <button id="btnOpenNewPl" class="btnGhost">+ Tạo Playlist mới</button>
     </div>
   </aside>
 
   <!-- Main -->
   <main id="main">
+    <div id="dragOverlay" class="hidden">Thả file MP4 / MP3 vào đây để tải lên</div>
     <div id="topBar">
       <div class="searchWrap">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <input id="searchInput" type="text" placeholder="Tìm bài hát, playlist...">
       </div>
       <div id="topRight">
+        <select id="sortSel" class="selSort" title="Sắp xếp">
+          <option value="added">Mới thêm</option>
+          <option value="az">A → Z</option>
+          <option value="dur">Thời lượng</option>
+        </select>
         <button id="btnTopUpload" class="topBtn primary hostOnly hidden">+ Tải bài</button>
-        <button id="btnHostTop" class="topBtn">Quyền Host</button>
+        <button id="btnHostTop" class="topBtn">Host</button>
       </div>
     </div>
 
     <div id="scrollArea"></div>
   </main>
 
-  <!-- Bottom Player Bar -->
+  <!-- Player Bar -->
   <footer id="playerBar">
+    <div id="mobSeekWrap"><div id="mobSeekFill"></div></div>
+
     <div class="pbLeft">
       <div id="pbCover" class="pbCover" title="Hiện/ẩn video MP4"></div>
       <div class="pbMeta">
@@ -1404,6 +982,7 @@ input[type="range"].slim::-webkit-slider-thumb
         </button>
         <button id="btnRepeat" class="pBtn" title="Lặp lại" aria-label="Lặp lại">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M17 1L21 5L17 9M3 11V9C3 6.8 4.8 5 7 5H21M7 23L3 19L7 15M21 13V15C21 17.2 19.2 19 17 19H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="repBadge" class="hidden">1</span>
         </button>
       </div>
       <div class="seekRow">
@@ -1414,6 +993,9 @@ input[type="range"].slim::-webkit-slider-thumb
     </div>
 
     <div class="pbRight">
+      <button id="btnQueue" class="pBtn" title="Hàng đợi" aria-label="Hàng đợi">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 6H20M4 12H14M4 18H11M18 13V19M15 16H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
       <button id="btnToggleVid" class="pBtn hidden" title="Xem video MP4">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="14" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M17 10L21 7.5V16.5L17 14V10Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
       </button>
@@ -1422,7 +1004,7 @@ input[type="range"].slim::-webkit-slider-thumb
     </div>
   </footer>
 
-  <!-- Mobile Bottom Nav -->
+  <!-- Mobile Nav -->
   <nav id="mobileNav">
     <button class="mNavBtn active" data-nav="home">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 10.5L12 3L21 10.5V20H14.5V14.5H9.5V20H3V10.5Z" stroke="currentColor" stroke-width="2"/></svg>
@@ -1443,26 +1025,25 @@ input[type="range"].slim::-webkit-slider-thumb
   </nav>
 </div>
 
-<!-- Floating MP4 Mini Video -->
-<div id="mp4PreviewWrap" class="hidden">
+<!-- Safe iOS-friendly MP4 video container -->
+<div id="mp4PreviewWrap" class="vidHidden">
   <video id="mediaEl" playsinline></video>
   <div class="vidBar">
     <span>Video MP4</span>
-    <button id="btnHideVid" class="trBtn" style="width:22px;height:22px;">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-    </button>
+    <button id="btnHideVid" class="trBtn" style="width:22px;height:22px;">×</button>
   </div>
 </div>
 
-<!-- Hidden Inputs -->
+<!-- Hidden File Inputs -->
 <input id="multiMediaInput" type="file" accept="audio/*,video/mp4,video/webm,.mp4,.mp3,.m4a,.wav,.ogg,.flac" multiple class="hidden">
 <input id="coverImgInput" type="file" accept="image/*" class="hidden">
+<input id="importJsonInput" type="file" accept=".json,application/json" class="hidden">
 
-<!-- Host Login Modal -->
+<!-- Host Modal -->
 <div id="hostModal" class="modalBg hidden">
   <div class="modalCard">
-    <h3>Chế độ Chủ sở hữu (Host)</h3>
-    <p>Mở khóa quyền <b>Host</b> để tải nhiều file MP4/MP3, tạo/sửa/xóa playlist và đổi ảnh bìa. Máy khách khi di chuột vào chỉ thấy nút phát tam giác.</p>
+    <h3>Chế độ Host (Quản lý thư viện)</h3>
+    <p>Lưu ý: PIN phía trình duyệt chỉ là <b>khóa giao diện chống bấm nhầm</b> trên máy này, không thay thế xác thực máy chủ.</p>
     <div>
       <label class="fieldLbl">Mã PIN Host (mặc định: 1234)</label>
       <input id="pinInput" class="inputBox" type="password" placeholder="Nhập PIN...">
@@ -1470,6 +1051,10 @@ input[type="range"].slim::-webkit-slider-thumb
     <div id="hostPinCfg" class="hidden">
       <label class="fieldLbl">Đổi mã PIN mới (tùy chọn)</label>
       <input id="newPinInput" class="inputBox" type="password" placeholder="Nhập PIN mới...">
+      <div style="display:flex;gap:8px;margin-top:12px;">
+        <button id="btnExportMeta" class="btnGhost">Xuất sao lưu JSON</button>
+        <button id="btnImportMeta" class="btnGhost">Nhập sao lưu</button>
+      </div>
     </div>
     <div class="modalRow">
       <button id="btnHostCancel" class="btnGhost" style="width:auto;padding:8px 16px;">Đóng</button>
@@ -1479,17 +1064,17 @@ input[type="range"].slim::-webkit-slider-thumb
   </div>
 </div>
 
-<!-- Create / Edit Playlist Modal -->
+<!-- Playlist Modal -->
 <div id="plModal" class="modalBg hidden">
   <div class="modalCard">
     <h3 id="plModalTitle">Tạo Playlist mới</h3>
     <div>
       <label class="fieldLbl">Tên Playlist</label>
-      <input id="plNameInput" class="inputBox" type="text" placeholder="Ví dụ: Playlist của tôi">
+      <input id="plNameInput" class="inputBox" type="text" maxlength="60" placeholder="Ví dụ: Playlist của tôi">
     </div>
     <div>
       <label class="fieldLbl">Mô tả ngắn</label>
-      <input id="plDescInput" class="inputBox" type="text" placeholder="Mô tả tùy chọn...">
+      <input id="plDescInput" class="inputBox" type="text" maxlength="120" placeholder="Mô tả tùy chọn...">
     </div>
     <div class="modalRow">
       <button id="btnPlCancel" class="btnGhost" style="width:auto;padding:8px 16px;">Hủy</button>
@@ -1498,13 +1083,66 @@ input[type="range"].slim::-webkit-slider-thumb
   </div>
 </div>
 
-<!-- Add Track to Playlist Modal -->
+<!-- Assign Track to Playlist Modal -->
 <div id="assignModal" class="modalBg hidden">
   <div class="modalCard">
     <h3>Thêm bài vào Playlist</h3>
-    <div id="assignList" style="display:flex;flex-direction:column;gap:6px;"></div>
+    <div id="assignList" class="sheetList"></div>
     <div class="modalRow">
       <button id="btnAssignClose" class="btnGhost" style="width:auto;padding:8px 16px;">Xong</button>
+    </div>
+  </div>
+</div>
+
+<!-- Track Action Sheet (Mobile + Quick Edit) -->
+<div id="trackSheetModal" class="modalBg hidden">
+  <div class="modalCard">
+    <h3 id="tsTitle">Tùy chọn bài hát</h3>
+    <div id="tsActions" class="sheetList"></div>
+    <div class="modalRow">
+      <button id="btnTsClose" class="btnGhost" style="width:auto;padding:8px 16px;">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<!-- Rename Track Modal -->
+<div id="renameModal" class="modalBg hidden">
+  <div class="modalCard">
+    <h3>Đổi tên bài hát</h3>
+    <div>
+      <label class="fieldLbl">Tên bài</label>
+      <input id="rnTitle" class="inputBox" type="text" maxlength="100">
+    </div>
+    <div>
+      <label class="fieldLbl">Nghệ sĩ / Ghi chú</label>
+      <input id="rnArtist" class="inputBox" type="text" maxlength="80">
+    </div>
+    <div class="modalRow">
+      <button id="btnRnCancel" class="btnGhost" style="width:auto;padding:8px 16px;">Hủy</button>
+      <button id="btnRnSave" class="btnGreen" style="width:auto;padding:8px 20px;">Lưu</button>
+    </div>
+  </div>
+</div>
+
+<!-- Queue Modal -->
+<div id="queueModal" class="modalBg hidden">
+  <div class="modalCard">
+    <h3>Hàng đợi phát</h3>
+    <div id="queueList" class="sheetList"></div>
+    <div class="modalRow">
+      <button id="btnQueueClose" class="btnGhost" style="width:auto;padding:8px 16px;">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Modal -->
+<div id="confirmModal" class="modalBg hidden">
+  <div class="modalCard">
+    <h3 id="cfTitle">Xác nhận</h3>
+    <p id="cfMsg"></p>
+    <div class="modalRow">
+      <button id="btnCfCancel" class="btnGhost" style="width:auto;padding:8px 16px;">Hủy</button>
+      <button id="btnCfOk" class="btnGreen" style="width:auto;padding:8px 20px;background:var(--danger);color:#fff;">Xóa</button>
     </div>
   </div>
 </div>
@@ -1521,7 +1159,10 @@ input[type="range"].slim::-webkit-slider-thumb
   {
     scrollArea: document.getElementById("scrollArea"),
     plSideList: document.getElementById("plSideList"),
+    libStats: document.getElementById("libStats"),
+    dragOverlay: document.getElementById("dragOverlay"),
     searchInput: document.getElementById("searchInput"),
+    sortSel: document.getElementById("sortSel"),
     btnHostToggle: document.getElementById("btnHostToggle"),
     btnHostTop: document.getElementById("btnHostTop"),
     mBtnHost: document.getElementById("mBtnHost"),
@@ -1532,14 +1173,19 @@ input[type="range"].slim::-webkit-slider-thumb
     btnTopUpload: document.getElementById("btnTopUpload"),
     multiMediaInput: document.getElementById("multiMediaInput"),
     coverImgInput: document.getElementById("coverImgInput"),
+    importJsonInput: document.getElementById("importJsonInput"),
     pbCover: document.getElementById("pbCover"),
     pbTitle: document.getElementById("pbTitle"),
     pbArtist: document.getElementById("pbArtist"),
+    mobSeekWrap: document.getElementById("mobSeekWrap"),
+    mobSeekFill: document.getElementById("mobSeekFill"),
     btnPlay: document.getElementById("btnPlay"),
     btnPrev: document.getElementById("btnPrev"),
     btnNext: document.getElementById("btnNext"),
     btnShuffle: document.getElementById("btnShuffle"),
     btnRepeat: document.getElementById("btnRepeat"),
+    repBadge: document.getElementById("repBadge"),
+    btnQueue: document.getElementById("btnQueue"),
     btnMute: document.getElementById("btnMute"),
     btnToggleVid: document.getElementById("btnToggleVid"),
     btnHideVid: document.getElementById("btnHideVid"),
@@ -1555,6 +1201,8 @@ input[type="range"].slim::-webkit-slider-thumb
     btnHostCancel: document.getElementById("btnHostCancel"),
     btnHostLogout: document.getElementById("btnHostLogout"),
     btnHostConfirm: document.getElementById("btnHostConfirm"),
+    btnExportMeta: document.getElementById("btnExportMeta"),
+    btnImportMeta: document.getElementById("btnImportMeta"),
     plModal: document.getElementById("plModal"),
     plModalTitle: document.getElementById("plModalTitle"),
     plNameInput: document.getElementById("plNameInput"),
@@ -1564,49 +1212,133 @@ input[type="range"].slim::-webkit-slider-thumb
     assignModal: document.getElementById("assignModal"),
     assignList: document.getElementById("assignList"),
     btnAssignClose: document.getElementById("btnAssignClose"),
+    trackSheetModal: document.getElementById("trackSheetModal"),
+    tsTitle: document.getElementById("tsTitle"),
+    tsActions: document.getElementById("tsActions"),
+    btnTsClose: document.getElementById("btnTsClose"),
+    renameModal: document.getElementById("renameModal"),
+    rnTitle: document.getElementById("rnTitle"),
+    rnArtist: document.getElementById("rnArtist"),
+    btnRnCancel: document.getElementById("btnRnCancel"),
+    btnRnSave: document.getElementById("btnRnSave"),
+    queueModal: document.getElementById("queueModal"),
+    queueList: document.getElementById("queueList"),
+    btnQueueClose: document.getElementById("btnQueueClose"),
+    confirmModal: document.getElementById("confirmModal"),
+    cfTitle: document.getElementById("cfTitle"),
+    cfMsg: document.getElementById("cfMsg"),
+    btnCfCancel: document.getElementById("btnCfCancel"),
+    btnCfOk: document.getElementById("btnCfOk"),
     toast: document.getElementById("toast")
   };
 
-  // --- Metadata Storage (ZERO demo tracks!) ---
-  const META_KEY = "sportyfine_v4_meta";
-  let meta =
+  // --- Security: HTML Escaping against XSS ---
+  function esc(s)
   {
-    pin: "1234",
-    isHost: false,
-    liked: [],
-    playlists: [],
-    trackCovers: {},
-    vol: 0.85,
-    shuffle: false,
-    repeat: 0
-  };
-
-  try
-  {
-    const raw = localStorage.getItem(META_KEY);
-    if (raw)
-    {
-      const p = JSON.parse(raw);
-      meta.pin = p.pin || "1234";
-      meta.isHost = Boolean(p.isHost);
-      meta.liked = Array.isArray(p.liked) ? p.liked.filter((id) => !String(id).startsWith("demo_")) : [];
-      meta.playlists = Array.isArray(p.playlists)
-        ? p.playlists.map((pl) => ({ ...pl, ids: (pl.ids || []).filter((id) => !String(id).startsWith("demo_")) }))
-        : [];
-      meta.trackCovers = p.trackCovers && typeof p.trackCovers === "object" ? p.trackCovers : {};
-      meta.vol = Number.isFinite(p.vol) ? p.vol : 0.85;
-      meta.shuffle = Boolean(p.shuffle);
-      meta.repeat = Number(p.repeat) || 0;
-    }
+    return String(s ?? "").replace(/[&<>"']/g, (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
   }
-  catch (e) {}
+
+  function safeImgSrc(u)
+  {
+    if (typeof u !== "string") return "";
+    if (u.startsWith("data:image/") || u.startsWith("blob:")) return u;
+    return "";
+  }
+
+  function makeId(prefix)
+  {
+    if (window.crypto && typeof crypto.randomUUID === "function") return prefix + "_" + crypto.randomUUID();
+    return prefix + "_" + Date.now() + "_" + Math.floor(Math.random() * 1e9);
+  }
+
+  // --- Metadata Storage & Validation ---
+  const META_KEY = "sportyfine_v4_meta";
+  let meta = { version: 5, pin: "1234", isHost: false, liked: [], playlists: [], trackCovers: {}, vol: 0.85, muted: false, shuffle: false, repeat: 0 };
+
+  function loadMeta()
+  {
+    try
+    {
+      const raw = localStorage.getItem(META_KEY);
+      if (!raw) return;
+      const p = JSON.parse(raw);
+      if (!p || typeof p !== "object") return;
+      meta.pin = typeof p.pin === "string" && p.pin.length > 0 ? p.pin : "1234";
+      meta.isHost = Boolean(p.isHost);
+      meta.liked = Array.isArray(p.liked) ? p.liked.filter((x) => typeof x === "string" && !x.startsWith("demo_")) : [];
+      meta.playlists = Array.isArray(p.playlists)
+        ? p.playlists.filter((pl) => pl && typeof pl.id === "string" && typeof pl.name === "string").map((pl) => (
+          {
+            id: pl.id,
+            name: pl.name.slice(0, 60),
+            desc: typeof pl.desc === "string" ? pl.desc.slice(0, 120) : "",
+            cover: safeImgSrc(pl.cover),
+            ids: Array.isArray(pl.ids) ? pl.ids.filter((x) => typeof x === "string" && !x.startsWith("demo_")) : []
+          }))
+        : [];
+      meta.trackCovers = {};
+      if (p.trackCovers && typeof p.trackCovers === "object")
+      {
+        for (const [k, v] of Object.entries(p.trackCovers))
+        {
+          const s = safeImgSrc(v);
+          if (s) meta.trackCovers[k] = s;
+        }
+      }
+      meta.vol = Number.isFinite(p.vol) ? Math.max(0, Math.min(1, p.vol)) : 0.85;
+      meta.muted = Boolean(p.muted);
+      meta.shuffle = Boolean(p.shuffle);
+      meta.repeat = [0, 1, 2].includes(Number(p.repeat)) ? Number(p.repeat) : 0;
+    }
+    catch (e) {}
+  }
 
   function saveMeta()
   {
-    try { localStorage.setItem(META_KEY, JSON.stringify(meta)); } catch (e) {}
+    try
+    {
+      localStorage.setItem(META_KEY, JSON.stringify(meta));
+      return true;
+    }
+    catch (e)
+    {
+      toast("Bộ nhớ cài đặt đã đầy — hãy xóa bớt ảnh bìa cũ");
+      return false;
+    }
   }
 
-  // --- IndexedDB for MP4 / MP3 Persistent Storage ---
+  // --- Image Compression via Canvas (400x400 JPEG ~25KB) ---
+  function compressCover(file)
+  {
+    return new Promise((resolve, reject) =>
+    {
+      const rd = new FileReader();
+      rd.onerror = reject;
+      rd.onload = () =>
+      {
+        const img = new Image();
+        img.onerror = reject;
+        img.onload = () =>
+        {
+          const size = 360;
+          const cv = document.createElement("canvas");
+          cv.width = size;
+          cv.height = size;
+          const ctx = cv.getContext("2d");
+          const scale = Math.max(size / img.width, size / img.height);
+          const sw = size / scale, sh = size / scale;
+          const sx = (img.width - sw) / 2, sy = (img.height - sh) / 2;
+          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, size, size);
+          resolve(cv.toDataURL("image/jpeg", 0.78));
+        };
+        img.src = rd.result;
+      };
+      rd.readAsDataURL(file);
+    });
+  }
+
+  // --- IndexedDB (Preserves existing sportyfine_v3_db!) ---
   let db = null;
   function openDB()
   {
@@ -1620,11 +1352,20 @@ input[type="range"].slim::-webkit-slider-thumb
         if (!d.objectStoreNames.contains("media")) d.createObjectStore("media", { keyPath: "id" });
       };
       req.onsuccess = () => { db = req.result; res(db); };
-      req.onerror = () => res(null);
+      req.onerror = () => { toast("Không mở được bộ nhớ offline IndexedDB"); res(null); };
     });
   }
 
-  function idbPut(rec) { if (db) try { db.transaction("media", "readwrite").objectStore("media").put(rec); } catch (e) {} }
+  function idbPut(rec)
+  {
+    if (!db) return;
+    try
+    {
+      const req = db.transaction("media", "readwrite").objectStore("media").put(rec);
+      req.onerror = () => toast("Lỗi lưu file (có thể đã đầy bộ nhớ)");
+    }
+    catch (e) { toast("Lỗi lưu file offline"); }
+  }
   function idbDel(id) { if (db) try { db.transaction("media", "readwrite").objectStore("media").delete(id); } catch (e) {} }
   function idbAll()
   {
@@ -1647,9 +1388,10 @@ input[type="range"].slim::-webkit-slider-thumb
     UI.toast.textContent = msg;
     UI.toast.classList.add("show");
     clearTimeout(toastT);
-    toastT = setTimeout(() => UI.toast.classList.remove("show"), 1900);
+    toastT = setTimeout(() => UI.toast.classList.remove("show"), 2100);
   }
 
+  // --- State ---
   let tracks = [];
   let queue = [];
   let curTrackId = null;
@@ -1658,13 +1400,15 @@ input[type="range"].slim::-webkit-slider-thumb
   let editingPlId = null;
   let coverTarget = null;
   let assignTrackId = null;
+  let renameTrackId = null;
   let showVid = false;
+  let confirmCb = null;
 
   const NOTE_SVG = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9 18V6L20 4V16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="6.5" cy="18" r="2.5" stroke="currentColor" stroke-width="1.9"/><circle cx="17.5" cy="16" r="2.5" stroke="currentColor" stroke-width="1.9"/></svg>`;
   const PLAY_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5L19 12L8 18.5V5.5Z"/></svg>`;
   const PAUSE_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4.2" height="14" rx="1"/><rect x="13.8" y="5" width="4.2" height="14" rx="1"/></svg>`;
   const PLUS_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
-  const CLOSE_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+  const MORE_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>`;
   const IMG_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="9.5" r="1.5" fill="currentColor"/><path d="M21 15L16 10L6 20" stroke="currentColor" stroke-width="2"/></svg>`;
 
   function fmt(sec)
@@ -1681,15 +1425,70 @@ input[type="range"].slim::-webkit-slider-thumb
   }
 
   function getTrack(id) { return tracks.find((t) => t.id === id); }
-  function getTrackCover(id) { return meta.trackCovers[id] || ""; }
-  function thumbHtml(url) { return url ? `<img src="${url}" alt="">` : NOTE_SVG; }
+  function getTrackCover(id) { return safeImgSrc(meta.trackCovers[id] || ""); }
+  function thumbHtml(url) { const s = safeImgSrc(url); return s ? `<img src="${s}" alt="">` : NOTE_SVG; }
+
+  function askConfirm(title, msg, cb)
+  {
+    UI.cfTitle.textContent = title;
+    UI.cfMsg.textContent = msg;
+    confirmCb = cb;
+    UI.confirmModal.classList.remove("hidden");
+  }
+
+  function resetPlayerUI()
+  {
+    mediaEl.pause();
+    mediaEl.removeAttribute("src");
+    mediaEl.load();
+    curTrackId = null;
+    isPlaying = false;
+    UI.pbTitle.textContent = "SportyFine";
+    UI.pbArtist.textContent = "Chưa phát bài nào";
+    UI.pbCover.innerHTML = NOTE_SVG;
+    UI.seekBar.value = 0;
+    updateRangeFill(UI.seekBar, 0);
+    UI.mobSeekFill.style.width = "0%";
+    UI.curTime.textContent = "0:00";
+    UI.totTime.textContent = "0:00";
+    UI.btnToggleVid.classList.add("hidden");
+    showVid = false;
+    UI.mp4PreviewWrap.classList.add("vidHidden");
+    renderPlayIcons();
+  }
+
+  function deleteTrack(id)
+  {
+    const t = getTrack(id);
+    if (!t) return;
+    if (t.url && t.url.startsWith("blob:")) URL.revokeObjectURL(t.url); // Memory leak fix!
+    idbDel(id);
+    tracks = tracks.filter((x) => x.id !== id);
+    queue = queue.filter((x) => x !== id);
+    meta.liked = meta.liked.filter((x) => x !== id); // Cleanup liked
+    delete meta.trackCovers[id];                     // Cleanup cover
+    meta.playlists.forEach((p) => { p.ids = p.ids.filter((x) => x !== id); });
+    saveMeta();
+    if (curTrackId === id) resetPlayerUI();          // Reset player if deleting playing track!
+    renderAll();
+    toast("Đã xóa bài hát");
+  }
+
+  function sortList(list)
+  {
+    const mode = UI.sortSel.value;
+    const copy = list.slice();
+    if (mode === "az") copy.sort((a, b) => a.title.localeCompare(b.title, "vi"));
+    else if (mode === "dur") copy.sort((a, b) => (b.dur || 0) - (a.dur || 0));
+    return copy;
+  }
 
   function syncHostUI()
   {
     const h = meta.isHost;
     UI.btnHostToggle.textContent = h ? "Host" : "Khách";
     UI.btnHostToggle.classList.toggle("on", h);
-    UI.btnHostTop.textContent = h ? "Đang là Host" : "Quyền Host";
+    UI.btnHostTop.textContent = h ? "Host ✓" : "Host";
     UI.hostSidebarTools.classList.toggle("hidden", !h);
     document.querySelectorAll(".hostOnly").forEach((el) => el.classList.toggle("hidden", !h));
   }
@@ -1700,21 +1499,26 @@ input[type="range"].slim::-webkit-slider-thumb
     UI.btnMute.innerHTML = mediaEl.muted || mediaEl.volume === 0
       ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M11 5L6 9H3V15H6L11 19V5Z" fill="currentColor"/><path d="M16 9L21 15M21 9L16 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`
       : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M11 5L6 9H3V15H6L11 19V5Z" fill="currentColor"/><path d="M15.5 8.5C17 10 17 14 15.5 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+    UI.btnRepeat.classList.toggle("active", meta.repeat > 0);
+    UI.repBadge.classList.toggle("hidden", meta.repeat !== 2);
+    UI.btnShuffle.classList.toggle("active", meta.shuffle);
   }
 
   function renderSidebar()
   {
     document.querySelectorAll("[data-nav]").forEach((b) => b.classList.toggle("active", b.dataset.nav === curView));
+    const totalDur = tracks.reduce((s, t) => s + (t.dur || 0), 0);
+    UI.libStats.textContent = `${tracks.length} bài · ${fmt(totalDur)}`;
     if (!meta.playlists.length)
     {
-      UI.plSideList.innerHTML = `<div style="padding:12px 10px;font-size:12px;color:var(--dim);">Chưa có playlist nào.</div>`;
+      UI.plSideList.innerHTML = `<div style="padding:12px 10px;font-size:12px;color:var(--dim);">Chưa có playlist.</div>`;
       return;
     }
     UI.plSideList.innerHTML = meta.playlists.map((p) => `
-      <div class="plSideItem ${curView === "pl:" + p.id ? "active" : ""}" data-pl="${p.id}">
+      <div class="plSideItem ${curView === "pl:" + esc(p.id) ? "active" : ""}" data-pl="${esc(p.id)}">
         <div class="plThumbSm">${thumbHtml(p.cover)}</div>
         <div class="plSideMeta">
-          <div class="plSideName">${p.name}</div>
+          <div class="plSideName">${esc(p.name)}</div>
           <div class="plSideSub">${p.ids.length} bài</div>
         </div>
       </div>
@@ -1725,18 +1529,21 @@ input[type="range"].slim::-webkit-slider-thumb
     });
   }
 
-  function renderTrackRows(list, plIdForRemove)
+  function renderTrackRows(baseList, plIdForRemove)
   {
     const q = UI.searchInput.value.trim().toLowerCase();
-    const shown = q ? list.filter((t) => (t.title + " " + t.artist).toLowerCase().includes(q)) : list;
+    const filtered = q ? baseList.filter((t) => (t.title + " " + t.artist).toLowerCase().includes(q)) : baseList;
+    const shown = sortList(filtered);
+
     if (!shown.length)
     {
+      const isSearchMiss = q.length > 0 && baseList.length > 0;
       return `
         <div class="emptyBox">
           ${NOTE_SVG}
-          <div class="emptyTitle">Chưa có bài hát nào</div>
-          <div class="emptySub">${meta.isHost ? "Bấm nút tải lên để thêm nhiều file MP4/MP3 cùng lúc." : "Bật quyền Host (PIN mặc định: 1234) để tải bài hát lên thư viện."}</div>
-          <button class="topBtn primary" id="btnEmptyAction">${meta.isHost ? "+ Tải nhiều bài (MP4/MP3)" : "Mở khóa Host"}</button>
+          <div class="emptyTitle">${isSearchMiss ? "Không tìm thấy kết quả" : "Chưa có bài hát nào"}</div>
+          <div class="emptySub">${isSearchMiss ? `Thử từ khóa khác cho "${esc(q)}".` : (meta.isHost ? "Bấm tải lên hoặc kéo thả file MP4/MP3 vào đây." : "Bật quyền Host (PIN mặc định: 1234) để thêm nhạc.")}</div>
+          ${isSearchMiss ? "" : `<button class="topBtn primary" id="btnEmptyAction">${meta.isHost ? "+ Tải nhiều bài (MP4/MP3)" : "Mở khóa Host"}</button>`}
         </div>
       `;
     }
@@ -1747,7 +1554,7 @@ input[type="range"].slim::-webkit-slider-thumb
       const liked = meta.liked.includes(t.id);
       const cov = getTrackCover(t.id);
       return `
-        <div class="trRow ${active ? "active" : ""}" data-tid="${t.id}">
+        <div class="trRow ${active ? "active" : ""}" data-tid="${esc(t.id)}">
           <div class="trNumCol">
             <span class="rowIdxTxt">${active && isPlaying ? "♪" : i + 1}</span>
             <span class="rowPlayIcon">${PLAY_SVG}</span>
@@ -1755,21 +1562,16 @@ input[type="range"].slim::-webkit-slider-thumb
           <div class="trInfo">
             <div class="trThumb">${thumbHtml(cov)}</div>
             <div style="min-width:0;">
-              <div class="trTitle">${t.title}${t.isVideo ? " · MP4" : ""}</div>
-              <div class="trSub">${t.artist}</div>
+              <div class="trTitle">${esc(t.title)}${t.isVideo ? " · MP4" : ""}</div>
+              <div class="trSub">${esc(t.artist)}</div>
             </div>
           </div>
           <div class="trActions">
-            <button class="trBtn ${liked ? "liked" : ""}" data-lk="${t.id}" title="Thích">
+            <button class="trBtn deskOnly ${liked ? "liked" : ""}" data-lk="${esc(t.id)}" title="Thích">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="${liked ? "currentColor" : "none"}"><path d="M12 20.5C12 20.5 4 15 4 9.2C4 6.5 6.1 4.5 8.6 4.5C10.2 4.5 11.4 5.3 12 6.5C12.6 5.3 13.8 4.5 15.4 4.5C17.9 4.5 20 6.5 20 9.2C20 15 12 20.5 12 20.5Z" stroke="currentColor" stroke-width="2"/></svg>
             </button>
-            ${meta.isHost ? `
-              <button class="trBtn" data-tcov="${t.id}" title="Đổi ảnh bìa">${IMG_SVG}</button>
-              <button class="trBtn" data-apl="${t.id}" title="Thêm vào playlist">${PLUS_SVG}</button>
-              ${plIdForRemove
-                ? `<button class="trBtn" data-rmpl="${t.id}" title="Gỡ khỏi playlist">${CLOSE_SVG}</button>`
-                : `<button class="trBtn" data-del="${t.id}" title="Xóa bài">${CLOSE_SVG}</button>`}
-            ` : ""}
+            ${meta.isHost ? `<button class="trBtn deskOnly" data-apl="${esc(t.id)}" title="Thêm vào playlist">${PLUS_SVG}</button>` : ""}
+            <button class="trBtn" data-more="${esc(t.id)}" title="Tùy chọn">${MORE_SVG}</button>
           </div>
           <div class="trDur">${fmt(t.dur)}</div>
         </div>
@@ -1779,10 +1581,22 @@ input[type="range"].slim::-webkit-slider-thumb
     return `<div class="trHead"><div style="text-align:center;">#</div><div>Tiêu đề</div><div></div><div style="text-align:right;">Dài</div></div>${rows}`;
   }
 
+  function currentContextIds()
+  {
+    if (curView === "liked") return tracks.filter((t) => meta.liked.includes(t.id)).map((t) => t.id);
+    if (curView.startsWith("pl:"))
+    {
+      const pl = meta.playlists.find((p) => p.id === curView.slice(3));
+      return pl ? pl.ids.filter((id) => Boolean(getTrack(id))) : [];
+    }
+    return sortList(tracks).map((t) => t.id);
+  }
+
   function renderMain()
   {
     const q = UI.searchInput.value.trim().toLowerCase();
     let html = "";
+    let plId = null;
 
     if (curView === "home")
     {
@@ -1796,24 +1610,15 @@ input[type="range"].slim::-webkit-slider-thumb
           </div>
           <div class="cardGrid">
             ${pls.map((p) => `
-              <div class="pCard" data-openpl="${p.id}">
+              <div class="pCard" data-openpl="${esc(p.id)}">
                 <div class="pCoverWrap">
                   ${thumbHtml(p.cover)}
-                  <button class="playFab" data-playpl="${p.id}" title="Phát">${PLAY_SVG}</button>
+                  <button class="playFab" data-playpl="${esc(p.id)}" title="Phát">${PLAY_SVG}</button>
                 </div>
-                <div class="pCardTitle">${p.name}</div>
-                <div class="pCardSub">${p.desc || (p.ids.length + " bài hát")}</div>
+                <div class="pCardTitle">${esc(p.name)}</div>
+                <div class="pCardSub">${esc(p.desc || (p.ids.length + " bài hát"))}</div>
               </div>
             `).join("")}
-          </div>
-        `;
-      }
-      else if (meta.isHost)
-      {
-        html += `
-          <div class="secHead">
-            <div class="secTitle">Playlist</div>
-            <button id="btnInlineNewPl" class="topBtn">+ Tạo playlist</button>
           </div>
         `;
       }
@@ -1830,9 +1635,11 @@ input[type="range"].slim::-webkit-slider-thumb
     }
     else if (curView.startsWith("pl:"))
     {
-      const pl = meta.playlists.find((p) => p.id === curView.slice(3));
+      plId = curView.slice(3);
+      const pl = meta.playlists.find((p) => p.id === plId);
       if (!pl) { curView = "home"; renderMain(); return; }
       const list = pl.ids.map((id) => getTrack(id)).filter(Boolean);
+      const sumDur = list.reduce((s, t) => s + (t.dur || 0), 0);
       html += `
         <div class="detailHero">
           <div class="detailCover ${meta.isHost ? "hostEditable" : ""}" id="plHeroCover">
@@ -1841,8 +1648,8 @@ input[type="range"].slim::-webkit-slider-thumb
           </div>
           <div class="detailMeta">
             <div class="detailKind">PLAYLIST</div>
-            <div class="detailTitle">${pl.name}</div>
-            <div class="detailSub">${pl.desc ? pl.desc + " · " : ""}${list.length} bài hát</div>
+            <div class="detailTitle">${esc(pl.name)}</div>
+            <div class="detailSub">${pl.desc ? esc(pl.desc) + " · " : ""}${list.length} bài · ${fmt(sumDur)}</div>
           </div>
         </div>
         <div class="detailBar">
@@ -1864,55 +1671,60 @@ input[type="range"].slim::-webkit-slider-thumb
     const inNew = document.getElementById("btnInlineNewPl");
     if (inNew) inNew.addEventListener("click", () => openPlModal(null));
 
-    UI.scrollArea.querySelectorAll("[data-openpl]").forEach((card) =>
+    UI.scrollArea.querySelectorAll("[data-openpl]").forEach((c) =>
     {
-      card.addEventListener("click", (e) => { if (!e.target.closest(".playFab")) { curView = "pl:" + card.dataset.openpl; renderAll(); } });
+      c.addEventListener("click", (e) => { if (!e.target.closest(".playFab")) { curView = "pl:" + c.dataset.openpl; renderAll(); } });
     });
-
     UI.scrollArea.querySelectorAll("[data-playpl]").forEach((b) =>
     {
       b.addEventListener("click", (e) =>
       {
         e.stopPropagation();
         const pl = meta.playlists.find((p) => p.id === b.dataset.playpl);
-        if (!pl || !pl.ids.length) { toast("Playlist chưa có bài hát"); return; }
-        queue = pl.ids.slice();
+        const ids = pl ? pl.ids.filter((id) => Boolean(getTrack(id))) : [];
+        if (!ids.length) { toast("Playlist chưa có bài hát"); return; }
+        queue = ids;
         playTrack(queue[0]);
       });
     });
 
     const playThis = document.getElementById("btnPlayThisPl");
-    if (playThis && curView.startsWith("pl:"))
+    if (playThis && plId)
     {
       playThis.addEventListener("click", () =>
       {
-        const pl = meta.playlists.find((p) => p.id === curView.slice(3));
-        if (!pl || !pl.ids.length) { toast("Playlist chưa có bài hát"); return; }
-        queue = pl.ids.slice();
+        const pl = meta.playlists.find((p) => p.id === plId);
+        const ids = pl ? pl.ids.filter((id) => Boolean(getTrack(id))) : [];
+        if (!ids.length) { toast("Playlist chưa có bài hát"); return; }
+        queue = ids;
         playTrack(queue[0]);
       });
     }
 
     const plHeroCov = document.getElementById("plHeroCover");
-    if (plHeroCov && meta.isHost && curView.startsWith("pl:"))
+    if (plHeroCov && meta.isHost && plId)
     {
-      plHeroCov.addEventListener("click", () => { coverTarget = { type: "pl", id: curView.slice(3) }; UI.coverImgInput.click(); });
+      plHeroCov.addEventListener("click", () => { coverTarget = { type: "pl", id: plId }; UI.coverImgInput.click(); });
     }
 
     const editPl = document.getElementById("btnEditPl");
-    if (editPl && curView.startsWith("pl:")) editPl.addEventListener("click", () => openPlModal(curView.slice(3)));
+    if (editPl && plId) editPl.addEventListener("click", () => openPlModal(plId));
 
     const delPl = document.getElementById("btnDelPl");
-    if (delPl && curView.startsWith("pl:"))
+    if (delPl && plId)
     {
       delPl.addEventListener("click", () =>
       {
-        const id = curView.slice(3);
-        meta.playlists = meta.playlists.filter((p) => p.id !== id);
-        saveMeta();
-        curView = "home";
-        renderAll();
-        toast("Đã xóa playlist");
+        const pl = meta.playlists.find((p) => p.id === plId);
+        if (!pl) return;
+        askConfirm("Xóa playlist?", `Bạn chắc chắn muốn xóa "${pl.name}"? (File nhạc gốc vẫn được giữ lại.)`, () =>
+        {
+          meta.playlists = meta.playlists.filter((p) => p.id !== plId);
+          saveMeta();
+          curView = "home";
+          renderAll();
+          toast("Đã xóa playlist");
+        });
       });
     }
 
@@ -1921,7 +1733,7 @@ input[type="range"].slim::-webkit-slider-thumb
       r.addEventListener("click", (e) =>
       {
         if (e.target.closest("button")) return;
-        queue = tracks.map((t) => t.id);
+        queue = currentContextIds(); // Fixed Queue Context!
         playTrack(r.dataset.tid);
       });
     });
@@ -1934,71 +1746,32 @@ input[type="range"].slim::-webkit-slider-thumb
         const id = b.dataset.lk;
         const idx = meta.liked.indexOf(id);
         if (idx >= 0) meta.liked.splice(idx, 1); else meta.liked.push(id);
-        saveMeta(); renderMain();
+        saveMeta();
+        if (curView === "liked") renderMain();
+        else { b.classList.toggle("liked", idx < 0); b.querySelector("svg").setAttribute("fill", idx < 0 ? "currentColor" : "none"); }
       });
-    });
-
-    UI.scrollArea.querySelectorAll("[data-tcov]").forEach((b) =>
-    {
-      b.addEventListener("click", (e) => { e.stopPropagation(); coverTarget = { type: "track", id: b.dataset.tcov }; UI.coverImgInput.click(); });
     });
 
     UI.scrollArea.querySelectorAll("[data-apl]").forEach((b) =>
     {
-      b.addEventListener("click", (e) =>
-      {
-        e.stopPropagation();
-        if (!meta.playlists.length) { toast("Hãy tạo 1 playlist trước nhé"); openPlModal(null); return; }
-        assignTrackId = b.dataset.apl;
-        renderAssignModal();
-        UI.assignModal.classList.remove("hidden");
-      });
+      b.addEventListener("click", (e) => { e.stopPropagation(); openAssign(b.dataset.apl); });
     });
 
-    UI.scrollArea.querySelectorAll("[data-rmpl]").forEach((b) =>
+    UI.scrollArea.querySelectorAll("[data-more]").forEach((b) =>
     {
-      b.addEventListener("click", (e) =>
-      {
-        e.stopPropagation();
-        const pl = meta.playlists.find((p) => p.id === curView.slice(3));
-        if (!pl) return;
-        pl.ids = pl.ids.filter((x) => x !== b.dataset.rmpl);
-        saveMeta(); renderAll();
-      });
-    });
-
-    UI.scrollArea.querySelectorAll("[data-del]").forEach((b) =>
-    {
-      b.addEventListener("click", (e) =>
-      {
-        e.stopPropagation();
-        const id = b.dataset.del;
-        idbDel(id);
-        tracks = tracks.filter((t) => t.id !== id);
-        meta.playlists.forEach((p) => { p.ids = p.ids.filter((x) => x !== id); });
-        saveMeta();
-        if (curTrackId === id) { mediaEl.pause(); isPlaying = false; curTrackId = null; }
-        renderAll(); renderPlayIcons();
-        toast("Đã xóa bài hát");
-      });
+      b.addEventListener("click", (e) => { e.stopPropagation(); openTrackSheet(b.dataset.more, plId); });
     });
   }
 
-  function renderAll()
+  function openAssign(tid)
   {
-    syncHostUI();
-    renderSidebar();
-    renderMain();
-    renderPlayIcons();
-  }
-
-  function renderAssignModal()
-  {
+    if (!meta.playlists.length) { toast("Hãy tạo 1 playlist trước nhé"); openPlModal(null); return; }
+    assignTrackId = tid;
     UI.assignList.innerHTML = meta.playlists.map((p) =>
     {
-      const has = p.ids.includes(assignTrackId);
-      return `<button class="${has ? "btnGreen" : "btnGhost"}" data-togpl="${p.id}" style="justify-content:space-between;">
-        <span>${p.name}</span><span>${has ? "Đã thêm ✓" : "+ Thêm"}</span>
+      const has = p.ids.includes(tid);
+      return `<button class="${has ? "btnGreen" : "btnGhost"}" data-togpl="${esc(p.id)}" style="justify-content:space-between;">
+        <span>${esc(p.name)}</span><span>${has ? "Đã thêm ✓" : "+ Thêm"}</span>
       </button>`;
     }).join("");
     UI.assignList.querySelectorAll("[data-togpl]").forEach((b) =>
@@ -2007,13 +1780,90 @@ input[type="range"].slim::-webkit-slider-thumb
       {
         const pl = meta.playlists.find((p) => p.id === b.dataset.togpl);
         if (!pl) return;
-        if (pl.ids.includes(assignTrackId)) pl.ids = pl.ids.filter((x) => x !== assignTrackId);
-        else pl.ids.push(assignTrackId);
+        if (pl.ids.includes(tid)) pl.ids = pl.ids.filter((x) => x !== tid);
+        else pl.ids.push(tid);
         saveMeta();
-        renderAssignModal();
+        openAssign(tid);
         renderSidebar();
       });
     });
+    UI.assignModal.classList.remove("hidden");
+  }
+
+  function openTrackSheet(tid, plId)
+  {
+    const t = getTrack(tid);
+    if (!t) return;
+    const liked = meta.liked.includes(tid);
+    UI.tsTitle.textContent = t.title;
+    let html = `<button class="btnGhost" id="tsLike">${liked ? "Bỏ thích bài này" : "Thích bài này"}</button>`;
+    if (meta.isHost)
+    {
+      html += `<button class="btnGhost" id="tsAddPl">Thêm vào Playlist</button>`;
+      html += `<button class="btnGhost" id="tsCover">Đổi ảnh bìa bài</button>`;
+      html += `<button class="btnGhost" id="tsRename">Đổi tên / nghệ sĩ</button>`;
+      if (plId)
+      {
+        html += `<div style="display:flex;gap:8px;"><button class="btnGhost" id="tsUp">Lên ▲</button><button class="btnGhost" id="tsDown">Xuống ▼</button></div>`;
+        html += `<button class="btnGhost" id="tsRmPl" style="color:var(--danger);border-color:var(--danger);">Gỡ khỏi Playlist</button>`;
+      }
+      else
+      {
+        html += `<button class="btnGhost" id="tsDel" style="color:var(--danger);border-color:var(--danger);">Xóa khỏi thư viện</button>`;
+      }
+    }
+    UI.tsActions.innerHTML = html;
+    UI.trackSheetModal.classList.remove("hidden");
+
+    const close = () => UI.trackSheetModal.classList.add("hidden");
+    document.getElementById("tsLike").addEventListener("click", () =>
+    {
+      const idx = meta.liked.indexOf(tid);
+      if (idx >= 0) meta.liked.splice(idx, 1); else meta.liked.push(tid);
+      saveMeta(); close(); renderAll();
+    });
+    const bAdd = document.getElementById("tsAddPl");
+    if (bAdd) bAdd.addEventListener("click", () => { close(); openAssign(tid); });
+    const bCov = document.getElementById("tsCover");
+    if (bCov) bCov.addEventListener("click", () => { close(); coverTarget = { type: "track", id: tid }; UI.coverImgInput.click(); });
+    const bRen = document.getElementById("tsRename");
+    if (bRen) bRen.addEventListener("click", () => { close(); renameTrackId = tid; UI.rnTitle.value = t.title; UI.rnArtist.value = t.artist; UI.renameModal.classList.remove("hidden"); });
+    const bUp = document.getElementById("tsUp");
+    if (bUp && plId) bUp.addEventListener("click", () => { moveInPl(plId, tid, -1); close(); });
+    const bDn = document.getElementById("tsDown");
+    if (bDn && plId) bDn.addEventListener("click", () => { moveInPl(plId, tid, 1); close(); });
+    const bRm = document.getElementById("tsRmPl");
+    if (bRm && plId) bRm.addEventListener("click", () =>
+    {
+      const pl = meta.playlists.find((p) => p.id === plId);
+      if (pl) { pl.ids = pl.ids.filter((x) => x !== tid); saveMeta(); }
+      close(); renderAll();
+    });
+    const bDel = document.getElementById("tsDel");
+    if (bDel) bDel.addEventListener("click", () =>
+    {
+      close();
+      askConfirm("Xóa bài hát?", `Xóa vĩnh viễn "${t.title}" khỏi bộ nhớ máy?`, () => deleteTrack(tid));
+    });
+  }
+
+  function moveInPl(plId, tid, dir)
+  {
+    const pl = meta.playlists.find((p) => p.id === plId);
+    if (!pl) return;
+    const i = pl.ids.indexOf(tid);
+    const j = i + dir;
+    if (i < 0 || j < 0 || j >= pl.ids.length) return;
+    [pl.ids[i], pl.ids[j]] = [pl.ids[j], pl.ids[i]];
+    saveMeta(); renderAll();
+  }
+
+  function renderAll()
+  {
+    syncHostUI();
+    renderSidebar();
+    renderMain();
+    renderPlayIcons();
   }
 
   function openPlModal(plId)
@@ -2035,18 +1885,45 @@ input[type="range"].slim::-webkit-slider-thumb
     UI.plModal.classList.remove("hidden");
   }
 
+  function updateMediaSession(t)
+  {
+    if (!("mediaSession" in navigator) || !t) return;
+    try
+    {
+      const cov = getTrackCover(t.id);
+      navigator.mediaSession.metadata = new MediaMetadata(
+      {
+        title: t.title,
+        artist: t.artist,
+        artwork: cov ? [{ src: cov, sizes: "360x360", type: "image/jpeg" }] : []
+      });
+      navigator.mediaSession.setActionHandler("play", () => mediaEl.play().catch(() => {}));
+      navigator.mediaSession.setActionHandler("pause", () => mediaEl.pause());
+      navigator.mediaSession.setActionHandler("previoustrack", prevTrack);
+      navigator.mediaSession.setActionHandler("nexttrack", nextTrack);
+    }
+    catch (e) {}
+  }
+
   function playTrack(id)
   {
     const t = getTrack(id);
     if (!t) return;
     curTrackId = id;
-    mediaEl.src = t.url;
-    mediaEl.play().then(() => { isPlaying = true; renderPlayIcons(); renderMain(); }).catch(() => {});
+    UI.seekBar.value = 0;
+    updateRangeFill(UI.seekBar, 0);
+    UI.mobSeekFill.style.width = "0%";
+    UI.curTime.textContent = "0:00";
+    UI.totTime.textContent = fmt(t.dur);
     UI.pbTitle.textContent = t.title;
     UI.pbArtist.textContent = t.artist;
     UI.pbCover.innerHTML = thumbHtml(getTrackCover(id));
     UI.btnToggleVid.classList.toggle("hidden", !t.isVideo);
-    if (!t.isVideo) { showVid = false; UI.mp4PreviewWrap.classList.add("hidden"); }
+    if (!t.isVideo) { showVid = false; UI.mp4PreviewWrap.classList.add("vidHidden"); }
+
+    mediaEl.src = t.url;
+    mediaEl.play().catch(() => toast("Không thể phát tự động — hãy bấm Play"));
+    updateMediaSession(t);
     renderMain();
   }
 
@@ -2054,16 +1931,17 @@ input[type="range"].slim::-webkit-slider-thumb
   {
     if (!curTrackId)
     {
-      if (tracks.length) { queue = tracks.map((t) => t.id); playTrack(queue[0]); }
+      if (tracks.length) { queue = currentContextIds(); playTrack(queue[0]); }
       return;
     }
-    if (mediaEl.paused) mediaEl.play().then(() => { isPlaying = true; renderPlayIcons(); renderMain(); }).catch(() => {});
-    else { mediaEl.pause(); isPlaying = false; renderPlayIcons(); renderMain(); }
+    if (mediaEl.paused) mediaEl.play().catch(() => toast("Không thể phát tệp media này"));
+    else mediaEl.pause();
   }
 
-  function nextTrack()
+  function nextTrack(fromEnded)
   {
-    if (!queue.length) queue = tracks.map((t) => t.id);
+    const valid = queue.filter((id) => Boolean(getTrack(id)));
+    queue = valid.length ? valid : tracks.map((t) => t.id);
     if (!queue.length) return;
     const idx = queue.indexOf(curTrackId);
     if (meta.shuffle && queue.length > 1)
@@ -2071,17 +1949,20 @@ input[type="range"].slim::-webkit-slider-thumb
       let n = idx;
       while (n === idx) n = Math.floor(Math.random() * queue.length);
       playTrack(queue[n]);
+      return;
     }
-    else playTrack(queue[(idx + 1) % queue.length]);
+    if (fromEnded && meta.repeat === 0 && idx >= queue.length - 1) return; // Repeat Off stops at end!
+    playTrack(queue[(idx + 1) % queue.length]);
   }
 
   function prevTrack()
   {
-    if (!queue.length) queue = tracks.map((t) => t.id);
+    const valid = queue.filter((id) => Boolean(getTrack(id)));
+    queue = valid.length ? valid : tracks.map((t) => t.id);
     if (!queue.length) return;
     if (mediaEl.currentTime > 3) { mediaEl.currentTime = 0; return; }
     const idx = queue.indexOf(curTrackId);
-    playTrack(queue[(idx - 1 + queue.length) % queue.length]);
+    playTrack(queue[idx < 0 ? 0 : (idx - 1 + queue.length) % queue.length]);
   }
 
   function handleUploadFiles(files)
@@ -2094,18 +1975,23 @@ input[type="range"].slim::-webkit-slider-thumb
       const isVid = f.type.startsWith("video/") || /\.(mp4|webm)$/i.test(f.name);
       const isAud = f.type.startsWith("audio/") || /\.(mp3|m4a|wav|ogg|flac|aac)$/i.test(f.name);
       if (!isVid && !isAud) continue;
-      const title = f.name.replace(/\.[^/.]+$/, "");
-      const id = "loc_" + Date.now() + "_" + Math.floor(Math.random() * 9999);
+      const title = f.name.replace(/\.[^/.]+$/, "").slice(0, 100);
+      const id = makeId("loc");
       const url = URL.createObjectURL(f);
       const item = { id, title, artist: isVid ? "Video MP4" : "Nhạc tải lên", url, dur: 0, isVideo: isVid };
       const probe = document.createElement(isVid ? "video" : "audio");
+      probe.preload = "metadata";
       probe.src = url;
+      const cleanProbe = () => { probe.removeAttribute("src"); probe.load(); };
       probe.addEventListener("loadedmetadata", () =>
       {
-        item.dur = probe.duration || 0;
+        item.dur = Number.isFinite(probe.duration) ? probe.duration : 0;
         idbPut({ id, title, artist: item.artist, blob: f, dur: item.dur, isVideo: isVid });
+        cleanProbe();
         renderMain();
+        renderSidebar();
       });
+      probe.addEventListener("error", cleanProbe);
       idbPut({ id, title, artist: item.artist, blob: f, dur: 0, isVideo: isVid });
       tracks.push(item);
       if (activePl) activePl.ids.push(id);
@@ -2117,6 +2003,7 @@ input[type="range"].slim::-webkit-slider-thumb
       renderAll();
       toast(`Đã tải lên ${added} bài!`);
     }
+    else toast("Không có tệp âm thanh/MP4 hợp lệ");
   }
 
   function openHostModal()
@@ -2128,12 +2015,35 @@ input[type="range"].slim::-webkit-slider-thumb
     UI.hostModal.classList.remove("hidden");
   }
 
-  // Events
-  document.querySelectorAll("[data-nav]").forEach((b) =>
+  // Sync playback state strictly from media element events!
+  mediaEl.addEventListener("play", () => { isPlaying = true; renderPlayIcons(); renderMain(); });
+  mediaEl.addEventListener("pause", () => { isPlaying = false; renderPlayIcons(); renderMain(); });
+  mediaEl.addEventListener("error", () => { isPlaying = false; renderPlayIcons(); toast("Tệp bị lỗi hoặc trình duyệt không hỗ trợ codec này"); });
+  mediaEl.addEventListener("timeupdate", () =>
   {
-    b.addEventListener("click", () => { curView = b.dataset.nav; renderAll(); });
+    UI.curTime.textContent = fmt(mediaEl.currentTime);
+    UI.totTime.textContent = fmt(mediaEl.duration);
+    if (mediaEl.duration)
+    {
+      const pct = (mediaEl.currentTime / mediaEl.duration) * 100;
+      UI.seekBar.value = pct;
+      updateRangeFill(UI.seekBar, pct);
+      UI.mobSeekFill.style.width = pct + "%";
+    }
   });
-  UI.searchInput.addEventListener("input", renderMain);
+  mediaEl.addEventListener("ended", () =>
+  {
+    if (meta.repeat === 2) { mediaEl.currentTime = 0; mediaEl.play().catch(() => {}); }
+    else nextTrack(true);
+  });
+
+  // UI Event Bindings
+  document.querySelectorAll("[data-nav]").forEach((b) => b.addEventListener("click", () => { curView = b.dataset.nav; renderAll(); }));
+
+  let searchTimer = null;
+  UI.searchInput.addEventListener("input", () => { clearTimeout(searchTimer); searchTimer = setTimeout(renderMain, 140); });
+  UI.sortSel.addEventListener("change", renderMain);
+
   UI.btnHostToggle.addEventListener("click", openHostModal);
   UI.btnHostTop.addEventListener("click", openHostModal);
   UI.mBtnHost.addEventListener("click", openHostModal);
@@ -2144,19 +2054,47 @@ input[type="range"].slim::-webkit-slider-thumb
     if (meta.isHost)
     {
       const np = UI.newPinInput.value.trim();
-      if (np) { meta.pin = np; saveMeta(); toast("Đã đổi mã PIN Host"); }
+      if (np) { meta.pin = np; saveMeta(); toast("Đã đổi mã PIN"); }
       UI.hostModal.classList.add("hidden");
       return;
     }
-    if (UI.pinInput.value === meta.pin)
-    {
-      meta.isHost = true;
-      saveMeta();
-      UI.hostModal.classList.add("hidden");
-      renderAll();
-      toast("Đã mở khóa quyền Host!");
-    }
+    if (UI.pinInput.value === meta.pin) { meta.isHost = true; saveMeta(); UI.hostModal.classList.add("hidden"); renderAll(); toast("Đã mở khóa quyền Host"); }
     else toast("Sai mã PIN (mặc định: 1234)");
+  });
+
+  UI.btnExportMeta.addEventListener("click", () =>
+  {
+    const blob = new Blob([JSON.stringify(meta, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "sportyfine_backup.json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    toast("Đã xuất file sao lưu");
+  });
+  UI.btnImportMeta.addEventListener("click", () => UI.importJsonInput.click());
+  UI.importJsonInput.addEventListener("change", () =>
+  {
+    const f = UI.importJsonInput.files && UI.importJsonInput.files[0];
+    UI.importJsonInput.value = "";
+    if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () =>
+    {
+      try
+      {
+        const p = JSON.parse(rd.result);
+        if (p && typeof p === "object")
+        {
+          localStorage.setItem(META_KEY, JSON.stringify(p));
+          loadMeta();
+          renderAll();
+          toast("Đã khôi phục sao lưu!");
+        }
+      }
+      catch (e) { toast("File sao lưu không hợp lệ"); }
+    };
+    rd.readAsText(f);
   });
 
   UI.btnAddPlSide.addEventListener("click", () => openPlModal(null));
@@ -2169,11 +2107,11 @@ input[type="range"].slim::-webkit-slider-thumb
     if (editingPlId)
     {
       const pl = meta.playlists.find((p) => p.id === editingPlId);
-      if (pl) { pl.name = name; pl.desc = UI.plDescInput.value.trim(); }
+      if (pl) { pl.name = name.slice(0, 60); pl.desc = UI.plDescInput.value.trim().slice(0, 120); }
     }
     else
     {
-      meta.playlists.unshift({ id: "pl_" + Date.now(), name, desc: UI.plDescInput.value.trim(), cover: "", ids: [] });
+      meta.playlists.unshift({ id: makeId("pl"), name: name.slice(0, 60), desc: UI.plDescInput.value.trim().slice(0, 120), cover: "", ids: [] });
     }
     saveMeta();
     UI.plModal.classList.add("hidden");
@@ -2184,38 +2122,78 @@ input[type="range"].slim::-webkit-slider-thumb
   UI.btnTopUpload.addEventListener("click", () => UI.multiMediaInput.click());
   UI.multiMediaInput.addEventListener("change", () => { handleUploadFiles(UI.multiMediaInput.files); UI.multiMediaInput.value = ""; });
 
-  UI.coverImgInput.addEventListener("change", () =>
+  UI.coverImgInput.addEventListener("change", async () =>
   {
     const f = UI.coverImgInput.files && UI.coverImgInput.files[0];
     UI.coverImgInput.value = "";
     if (!f || !coverTarget) return;
-    const rd = new FileReader();
-    rd.onload = () =>
+    try
     {
-      const url = rd.result;
+      const compressed = await compressCover(f);
       if (coverTarget.type === "pl")
       {
         const pl = meta.playlists.find((p) => p.id === coverTarget.id);
-        if (pl) pl.cover = url;
+        if (pl) pl.cover = compressed;
       }
       else
       {
-        meta.trackCovers[coverTarget.id] = url;
-        if (curTrackId === coverTarget.id) UI.pbCover.innerHTML = thumbHtml(url);
+        meta.trackCovers[coverTarget.id] = compressed;
+        if (curTrackId === coverTarget.id) UI.pbCover.innerHTML = thumbHtml(compressed);
       }
-      saveMeta();
-      renderAll();
-      toast("Đã cập nhật ảnh bìa!");
-    };
-    rd.readAsDataURL(f);
+      if (saveMeta()) { renderAll(); toast("Đã cập nhật ảnh bìa!"); }
+    }
+    catch (e) { toast("Không xử lý được ảnh bìa"); }
   });
 
   UI.btnAssignClose.addEventListener("click", () => { UI.assignModal.classList.add("hidden"); renderMain(); });
+  UI.btnTsClose.addEventListener("click", () => UI.trackSheetModal.classList.add("hidden"));
+  UI.btnRnCancel.addEventListener("click", () => UI.renameModal.classList.add("hidden"));
+  UI.btnRnSave.addEventListener("click", () =>
+  {
+    const t = getTrack(renameTrackId);
+    const nt = UI.rnTitle.value.trim();
+    if (t && nt)
+    {
+      t.title = nt.slice(0, 100);
+      t.artist = UI.rnArtist.value.trim().slice(0, 80) || t.artist;
+      if (curTrackId === t.id) { UI.pbTitle.textContent = t.title; UI.pbArtist.textContent = t.artist; }
+      renderAll();
+      toast("Đã đổi tên bài");
+    }
+    UI.renameModal.classList.add("hidden");
+  });
+
+  UI.btnQueue.addEventListener("click", () =>
+  {
+    const ids = queue.length ? queue : tracks.map((t) => t.id);
+    UI.queueList.innerHTML = ids.map((id, i) =>
+    {
+      const t = getTrack(id);
+      if (!t) return "";
+      return `<button class="${id === curTrackId ? "btnGreen" : "btnGhost"}" data-qj="${esc(id)}" style="justify-content:space-between;">
+        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${i + 1}. ${esc(t.title)}</span>
+        <span>${fmt(t.dur)}</span>
+      </button>`;
+    }).join("") || `<p>Hàng đợi đang trống.</p>`;
+    UI.queueList.querySelectorAll("[data-qj]").forEach((b) => b.addEventListener("click", () => { playTrack(b.dataset.qj); UI.queueModal.classList.add("hidden"); }));
+    UI.queueModal.classList.remove("hidden");
+  });
+  UI.btnQueueClose.addEventListener("click", () => UI.queueModal.classList.add("hidden"));
+
+  UI.btnCfCancel.addEventListener("click", () => { UI.confirmModal.classList.add("hidden"); confirmCb = null; });
+  UI.btnCfOk.addEventListener("click", () => { const fn = confirmCb; confirmCb = null; UI.confirmModal.classList.add("hidden"); if (fn) fn(); });
+
   UI.btnPlay.addEventListener("click", togglePlay);
-  UI.btnNext.addEventListener("click", nextTrack);
+  UI.btnNext.addEventListener("click", () => nextTrack(false));
   UI.btnPrev.addEventListener("click", prevTrack);
-  UI.btnShuffle.addEventListener("click", () => { meta.shuffle = !meta.shuffle; UI.btnShuffle.classList.toggle("active", meta.shuffle); saveMeta(); });
-  UI.btnRepeat.addEventListener("click", () => { meta.repeat = (meta.repeat + 1) % 3; UI.btnRepeat.classList.toggle("active", meta.repeat > 0); saveMeta(); });
+  UI.btnShuffle.addEventListener("click", () => { meta.shuffle = !meta.shuffle; saveMeta(); renderPlayIcons(); toast(meta.shuffle ? "Bật trộn bài" : "Tắt trộn bài"); });
+  UI.btnRepeat.addEventListener("click", () =>
+  {
+    meta.repeat = (meta.repeat + 1) % 3;
+    saveMeta();
+    renderPlayIcons();
+    toast(meta.repeat === 0 ? "Tắt lặp lại" : meta.repeat === 1 ? "Lặp cả danh sách" : "Lặp 1 bài");
+  });
 
   UI.seekBar.addEventListener("input", () =>
   {
@@ -2223,49 +2201,74 @@ input[type="range"].slim::-webkit-slider-thumb
     updateRangeFill(UI.seekBar, v);
     if (mediaEl.duration) mediaEl.currentTime = (v / 100) * mediaEl.duration;
   });
+  UI.mobSeekWrap.addEventListener("click", (e) =>
+  {
+    if (!mediaEl.duration) return;
+    const r = UI.mobSeekWrap.getBoundingClientRect();
+    const pct = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    mediaEl.currentTime = pct * mediaEl.duration;
+  });
 
   UI.volBar.value = meta.vol;
   mediaEl.volume = meta.vol;
-  updateRangeFill(UI.volBar, meta.vol * 100);
+  mediaEl.muted = meta.muted;
+  updateRangeFill(UI.volBar, meta.muted ? 0 : meta.vol * 100);
   UI.volBar.addEventListener("input", () =>
   {
     const v = Number(UI.volBar.value);
     mediaEl.volume = v;
     mediaEl.muted = v === 0;
     meta.vol = v;
+    meta.muted = v === 0;
     updateRangeFill(UI.volBar, v * 100);
     saveMeta();
     renderPlayIcons();
   });
-  UI.btnMute.addEventListener("click", () => { mediaEl.muted = !mediaEl.muted; renderPlayIcons(); updateRangeFill(UI.volBar, mediaEl.muted ? 0 : mediaEl.volume * 100); });
+  UI.btnMute.addEventListener("click", () =>
+  {
+    mediaEl.muted = !mediaEl.muted;
+    meta.muted = mediaEl.muted;
+    saveMeta();
+    renderPlayIcons();
+    updateRangeFill(UI.volBar, mediaEl.muted ? 0 : mediaEl.volume * 100);
+  });
 
   const toggleVid = () =>
   {
     const t = getTrack(curTrackId);
     if (!t || !t.isVideo) return;
     showVid = !showVid;
-    UI.mp4PreviewWrap.classList.toggle("hidden", !showVid);
+    UI.mp4PreviewWrap.classList.toggle("vidHidden", !showVid);
   };
   UI.btnToggleVid.addEventListener("click", toggleVid);
   UI.pbCover.addEventListener("click", toggleVid);
-  UI.btnHideVid.addEventListener("click", () => { showVid = false; UI.mp4PreviewWrap.classList.add("hidden"); });
+  UI.btnHideVid.addEventListener("click", () => { showVid = false; UI.mp4PreviewWrap.classList.add("vidHidden"); });
 
-  mediaEl.addEventListener("timeupdate", () =>
+  // Drag & Drop upload
+  let dragDepth = 0;
+  window.addEventListener("dragenter", (e) => { e.preventDefault(); if (meta.isHost) { dragDepth++; UI.dragOverlay.classList.remove("hidden"); } });
+  window.addEventListener("dragover", (e) => e.preventDefault());
+  window.addEventListener("dragleave", () => { if (dragDepth > 0 && --dragDepth === 0) UI.dragOverlay.classList.add("hidden"); });
+  window.addEventListener("drop", (e) => { e.preventDefault(); dragDepth = 0; UI.dragOverlay.classList.add("hidden"); if (meta.isHost && e.dataTransfer && e.dataTransfer.files) handleUploadFiles(e.dataTransfer.files); });
+
+  // PC Keyboard Shortcuts
+  window.addEventListener("keydown", (e) =>
   {
-    UI.curTime.textContent = fmt(mediaEl.currentTime);
-    UI.totTime.textContent = fmt(mediaEl.duration);
-    if (mediaEl.duration)
-    {
-      const pct = (mediaEl.currentTime / mediaEl.duration) * 100;
-      UI.seekBar.value = pct;
-      updateRangeFill(UI.seekBar, pct);
-    }
+    if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+    if (e.code === "Space") { e.preventDefault(); togglePlay(); }
+    else if (e.code === "ArrowRight") mediaEl.currentTime = Math.min(mediaEl.duration || 0, mediaEl.currentTime + 5);
+    else if (e.code === "ArrowLeft") mediaEl.currentTime = Math.max(0, mediaEl.currentTime - 5);
+    else if (e.code === "ArrowUp") { e.preventDefault(); mediaEl.volume = Math.min(1, mediaEl.volume + 0.05); meta.vol = mediaEl.volume; UI.volBar.value = meta.vol; updateRangeFill(UI.volBar, meta.vol * 100); saveMeta(); }
+    else if (e.code === "ArrowDown") { e.preventDefault(); mediaEl.volume = Math.max(0, mediaEl.volume - 0.05); meta.vol = mediaEl.volume; UI.volBar.value = meta.vol; updateRangeFill(UI.volBar, meta.vol * 100); saveMeta(); }
+    else if (e.key.toLowerCase() === "m") { mediaEl.muted = !mediaEl.muted; meta.muted = mediaEl.muted; saveMeta(); renderPlayIcons(); updateRangeFill(UI.volBar, mediaEl.muted ? 0 : mediaEl.volume * 100); }
+    else if (e.key.toLowerCase() === "n") nextTrack(false);
+    else if (e.key.toLowerCase() === "p") prevTrack();
   });
-  mediaEl.addEventListener("ended", () => { if (meta.repeat === 2) { mediaEl.currentTime = 0; mediaEl.play().catch(() => {}); } else nextTrack(); });
 
-  // Boot (Zero demo tracks!)
+  // Boot
   (async () =>
   {
+    loadMeta();
     await openDB();
     const saved = await idbAll();
     saved.forEach((it) =>
@@ -2273,8 +2276,6 @@ input[type="range"].slim::-webkit-slider-thumb
       tracks.push({ id: it.id, title: it.title, artist: it.artist, url: URL.createObjectURL(it.blob), dur: it.dur || 0, isVideo: Boolean(it.isVideo) });
     });
     UI.pbCover.innerHTML = NOTE_SVG;
-    UI.btnShuffle.classList.toggle("active", meta.shuffle);
-    UI.btnRepeat.classList.toggle("active", meta.repeat > 0);
     updateRangeFill(UI.seekBar, 0);
     renderAll();
   })();
